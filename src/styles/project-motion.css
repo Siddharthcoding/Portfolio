@@ -1,0 +1,92 @@
+/* Content stays visible without JS. Only animate a block on its first entry. */
+.title-word {
+  display: inline-block;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.stage-detail { position: relative; }
+.stage-detail::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto;
+  height: 4px;
+  background: var(--black);
+  transform-origin: left;
+  transform: scaleX(var(--progress));
+  transition: transform .5s var(--ease);
+}
+
+@media screen and (prefers-reduced-motion: no-preference) {
+  .archive .lede, .case-lead p {
+    animation: copy-rise .68s .14s var(--ease) backwards;
+  }
+  .case-lead .hero-actions.arriving {
+    animation: copy-rise .58s .24s var(--ease) backwards;
+  }
+
+  /* Keep the observer's target at its layout position until the entrance starts. */
+  [data-reveal="card"].awaiting-reveal { opacity: 0; }
+  [data-reveal="card"].arriving {
+    animation: card-rise .82s cubic-bezier(.22, 1, .36, 1) backwards;
+  }
+  @media (min-width: 611px) {
+    .collection:not(.list) a.arriving:nth-child(even) { animation-delay: 85ms; }
+  }
+  .collection.list { --card-rise: 1.25rem; }
+  .caption svg, .next-record svg { transition: transform .36s var(--ease); }
+  .collection a:is(:hover,:focus-visible) .caption svg { transform: translate(12%, -12%); }
+  .next-record:is(:hover,:focus-visible) svg { transform: translateX(12%); }
+
+  .feature-head.arriving .giant { animation: compose .8s var(--ease) backwards; }
+  .arriving .title-word {
+    animation: type-lift .61s calc(var(--order) * 38ms) cubic-bezier(.2,.8,.21,1) backwards;
+  }
+  .arriving[data-reveal="copy"], .arriving[data-reveal="tags"] li,
+  .arriving[data-reveal="stages"], .project-results.arriving dl > div {
+    animation: copy-rise .68s var(--beat, 0ms) var(--ease) backwards;
+  }
+  .flow h2 + p { --beat: 125ms; }
+  .flow p:not(.label) + p { --beat: 205ms; }
+  .story h3 + p { --beat: 75ms; }
+  .story li:nth-child(2), .project-results dl > div:nth-child(2) { --beat: 65ms; }
+  .story li:nth-child(3), .project-results dl > div:nth-child(3) { --beat: 130ms; }
+  .story li:nth-child(n+4) { --beat: 185ms; }
+  .arriving[data-reveal="stages"] .stage-detail {
+    animation: sleeve-open .7s .06s var(--ease) backwards;
+  }
+  .arriving .stage-detail::before {
+    animation: mark-stage .65s .22s var(--ease) backwards;
+  }
+
+  .product-screen.arriving { animation: sleeve-open .82s var(--ease) backwards; }
+  @supports (animation-timeline: view()) {
+    .product-screen img {
+      animation: screen-focus linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 50%;
+    }
+  }
+
+}
+
+@keyframes copy-rise {
+  from { opacity: 0; transform: translateY(1.25rem); }
+}
+@keyframes type-lift {
+  from { opacity: 0; clip-path: inset(0 -5% 100%); transform: translateY(.45em); }
+  to { opacity: 1; clip-path: inset(-15% -5%); transform: translateY(0); }
+}
+@keyframes sleeve-open {
+  from { clip-path: inset(0 0 100%); transform: translateY(2rem); }
+  to { clip-path: inset(0); transform: translateY(0); }
+}
+@keyframes card-rise {
+  from { opacity: 0; transform: translateY(var(--card-rise, clamp(2rem, 5vh, 3.25rem))); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes mark-stage { from { transform: scaleX(0); } }
+@keyframes screen-focus {
+  from { transform: translateY(4%) scale(.925); }
+  to { transform: translateY(0) scale(1); }
+}

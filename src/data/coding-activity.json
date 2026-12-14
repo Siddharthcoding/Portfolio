@@ -1,0 +1,580 @@
+{
+  "leetcode": {
+    "rating": 1840,
+    "solved": 860,
+    "history": [
+      {
+        "date": "2024-06-22",
+        "name": "Biweekly Contest 133",
+        "rank": 6307,
+        "rating": 1594
+      },
+      {
+        "date": "2025-01-04",
+        "name": "Biweekly Contest 147",
+        "rank": 20846,
+        "rating": 1524
+      },
+      {
+        "date": "2025-03-15",
+        "name": "Biweekly Contest 152",
+        "rank": 4900,
+        "rating": 1572
+      },
+      {
+        "date": "2025-04-26",
+        "name": "Biweekly Contest 155",
+        "rank": 6783,
+        "rating": 1581
+      },
+      {
+        "date": "2025-04-27",
+        "name": "Weekly Contest 447",
+        "rank": 4594,
+        "rating": 1603
+      },
+      {
+        "date": "2025-05-10",
+        "name": "Biweekly Contest 156",
+        "rank": 8470,
+        "rating": 1592
+      },
+      {
+        "date": "2025-05-18",
+        "name": "Weekly Contest 450",
+        "rank": 1717,
+        "rating": 1657
+      },
+      {
+        "date": "2025-05-25",
+        "name": "Weekly Contest 451",
+        "rank": 7418,
+        "rating": 1655
+      },
+      {
+        "date": "2025-06-07",
+        "name": "Biweekly Contest 158",
+        "rank": 9519,
+        "rating": 1643
+      },
+      {
+        "date": "2025-08-16",
+        "name": "Biweekly Contest 163",
+        "rank": 6761,
+        "rating": 1654
+      },
+      {
+        "date": "2025-08-17",
+        "name": "Weekly Contest 463",
+        "rank": 5673,
+        "rating": 1664
+      },
+      {
+        "date": "2025-08-24",
+        "name": "Weekly Contest 464",
+        "rank": 3280,
+        "rating": 1696
+      },
+      {
+        "date": "2025-08-30",
+        "name": "Biweekly Contest 164",
+        "rank": 4808,
+        "rating": 1712
+      },
+      {
+        "date": "2025-08-31",
+        "name": "Weekly Contest 465",
+        "rank": 9188,
+        "rating": 1700
+      },
+      {
+        "date": "2025-09-27",
+        "name": "Biweekly Contest 166",
+        "rank": 8079,
+        "rating": 1691
+      },
+      {
+        "date": "2025-10-11",
+        "name": "Biweekly Contest 167",
+        "rank": 7226,
+        "rating": 1693
+      },
+      {
+        "date": "2025-10-12",
+        "name": "Weekly Contest 471",
+        "rank": 2558,
+        "rating": 1730
+      },
+      {
+        "date": "2025-10-25",
+        "name": "Biweekly Contest 168",
+        "rank": 6820,
+        "rating": 1725
+      },
+      {
+        "date": "2025-10-26",
+        "name": "Weekly Contest 473",
+        "rank": 3247,
+        "rating": 1748
+      },
+      {
+        "date": "2025-11-08",
+        "name": "Biweekly Contest 169",
+        "rank": 13422,
+        "rating": 1717
+      },
+      {
+        "date": "2025-11-09",
+        "name": "Weekly Contest 475",
+        "rank": 7007,
+        "rating": 1715
+      },
+      {
+        "date": "2025-11-30",
+        "name": "Weekly Contest 478",
+        "rank": 2339,
+        "rating": 1746
+      },
+      {
+        "date": "2025-12-06",
+        "name": "Biweekly Contest 171",
+        "rank": 12045,
+        "rating": 1716
+      },
+      {
+        "date": "2025-12-20",
+        "name": "Biweekly Contest 172",
+        "rank": 9151,
+        "rating": 1705
+      },
+      {
+        "date": "2026-01-17",
+        "name": "Biweekly Contest 174",
+        "rank": 13244,
+        "rating": 1684
+      },
+      {
+        "date": "2026-02-22",
+        "name": "Weekly Contest 490",
+        "rank": 10924,
+        "rating": 1682
+      },
+      {
+        "date": "2026-02-28",
+        "name": "Biweekly Contest 177",
+        "rank": 9521,
+        "rating": 1680
+      },
+      {
+        "date": "2026-03-01",
+        "name": "Weekly Contest 491",
+        "rank": 3648,
+        "rating": 1716
+      },
+      {
+        "date": "2026-03-14",
+        "name": "Biweekly Contest 178",
+        "rank": 6737,
+        "rating": 1726
+      },
+      {
+        "date": "2026-03-15",
+        "name": "Weekly Contest 493",
+        "rank": 3691,
+        "rating": 1758
+      },
+      {
+        "date": "2026-03-28",
+        "name": "Biweekly Contest 179",
+        "rank": 2941,
+        "rating": 1787
+      },
+      {
+        "date": "2026-03-29",
+        "name": "Weekly Contest 495",
+        "rank": 8964,
+        "rating": 1782
+      },
+      {
+        "date": "2026-04-11",
+        "name": "Biweekly Contest 180",
+        "rank": 1139,
+        "rating": 1838
+      },
+      {
+        "date": "2026-04-12",
+        "name": "Weekly Contest 497",
+        "rank": 1533,
+        "rating": 1880
+      },
+      {
+        "date": "2026-04-19",
+        "name": "Weekly Contest 498",
+        "rank": 5802,
+        "rating": 1873
+      },
+      {
+        "date": "2026-04-25",
+        "name": "Biweekly Contest 181",
+        "rank": 767,
+        "rating": 1910
+      },
+      {
+        "date": "2026-05-03",
+        "name": "Weekly Contest 500",
+        "rank": 1665,
+        "rating": 1934
+      },
+      {
+        "date": "2026-05-09",
+        "name": "Biweekly Contest 182",
+        "rank": 2337,
+        "rating": 1943
+      },
+      {
+        "date": "2026-05-24",
+        "name": "Weekly Contest 503",
+        "rank": 1599,
+        "rating": 1966
+      },
+      {
+        "date": "2026-06-06",
+        "name": "Biweekly Contest 184",
+        "rank": 4210,
+        "rating": 1958
+      },
+      {
+        "date": "2026-06-07",
+        "name": "Weekly Contest 505",
+        "rank": 7072,
+        "rating": 1936
+      },
+      {
+        "date": "2026-06-20",
+        "name": "Biweekly Contest 185",
+        "rank": 4791,
+        "rating": 1926
+      },
+      {
+        "date": "2026-06-28",
+        "name": "Weekly Contest 508",
+        "rank": 3397,
+        "rating": 1928
+      },
+      {
+        "date": "2026-07-04",
+        "name": "Biweekly Contest 186",
+        "rank": 3708,
+        "rating": 1928
+      },
+      {
+        "date": "2026-07-12",
+        "name": "Weekly Contest 510",
+        "rank": 5515,
+        "rating": 1913
+      },
+      {
+        "date": "2026-08-15",
+        "name": "Biweekly Contest 189",
+        "rank": 8710,
+        "rating": 1885
+      },
+      {
+        "date": "2026-08-29",
+        "name": "Biweekly Contest 190",
+        "rank": 11244,
+        "rating": 1840
+      }
+    ],
+    "stats": {
+      "Easy": 245,
+      "Medium": 481,
+      "Hard": 134,
+      "Global rank": 60576,
+      "Top percentile": "6.91%"
+    },
+    "peak": 1966,
+    "updated": "2026-12-14T04:53:59.707Z"
+  },
+  "codechef": {
+    "history": [
+      {
+        "date": "2025-01-01",
+        "name": "Starters 167 (Rated)",
+        "rank": 6833,
+        "rating": 1042
+      },
+      {
+        "date": "2025-01-15",
+        "name": "Starters 169 (Rated)",
+        "rank": 1677,
+        "rating": 1271
+      },
+      {
+        "date": "2025-01-22",
+        "name": "Starters 170 (Rated)",
+        "rank": 3097,
+        "rating": 1371
+      },
+      {
+        "date": "2025-01-29",
+        "name": "Starters 171 (Rated)",
+        "rank": 2412,
+        "rating": 1448
+      },
+      {
+        "date": "2025-02-05",
+        "name": "Starters 172 (Rated)",
+        "rank": 1785,
+        "rating": 1476
+      },
+      {
+        "date": "2025-02-12",
+        "name": "Starters 173 (Rated upto < 2700)",
+        "rank": 1766,
+        "rating": 1495
+      },
+      {
+        "date": "2025-02-19",
+        "name": "Starters 174 (Rated)",
+        "rank": 744,
+        "rating": 1537
+      },
+      {
+        "date": "2025-03-12",
+        "name": "Starters 177 (Rated)",
+        "rank": 511,
+        "rating": 1574
+      },
+      {
+        "date": "2025-03-19",
+        "name": "Starters 178 (Rated)",
+        "rank": 951,
+        "rating": 1588
+      },
+      {
+        "date": "2025-03-26",
+        "name": "Starters 179 (Rated)",
+        "rank": 57,
+        "rating": 1638
+      },
+      {
+        "date": "2025-04-23",
+        "name": "Starters 183 (Rated)",
+        "rank": 994,
+        "rating": 1629
+      },
+      {
+        "date": "2025-04-30",
+        "name": "Starters 184 (Rated)",
+        "rank": 825,
+        "rating": 1621
+      },
+      {
+        "date": "2025-05-07",
+        "name": "Starters 185 (Rated)",
+        "rank": 643,
+        "rating": 1624
+      },
+      {
+        "date": "2025-05-14",
+        "name": "Starters 186 (Rated)",
+        "rank": 1182,
+        "rating": 1609
+      },
+      {
+        "date": "2025-05-21",
+        "name": "Starters 187 (Rated)",
+        "rank": 1081,
+        "rating": 1607
+      },
+      {
+        "date": "2025-05-28",
+        "name": "Starters 188 (Rated)",
+        "rank": 1475,
+        "rating": 1593
+      },
+      {
+        "date": "2025-07-16",
+        "name": " Starters 195 (Rated)",
+        "rank": 2354,
+        "rating": 1562
+      },
+      {
+        "date": "2025-08-06",
+        "name": "Starters 198 (Rated)",
+        "rank": 2409,
+        "rating": 1542
+      },
+      {
+        "date": "2025-08-13",
+        "name": "Starters 199 (Rated)",
+        "rank": 2760,
+        "rating": 1515
+      },
+      {
+        "date": "2025-08-27",
+        "name": "Starters 201 (Rated)",
+        "rank": 2748,
+        "rating": 1482
+      },
+      {
+        "date": "2025-09-17",
+        "name": "Starters 204 (Rated)",
+        "rank": 1276,
+        "rating": 1492
+      },
+      {
+        "date": "2025-10-08",
+        "name": "Starters 207 (Rated)",
+        "rank": 3120,
+        "rating": 1468
+      },
+      {
+        "date": "2025-12-31",
+        "name": "Starters 219 (Rated)",
+        "rank": 2222,
+        "rating": 1436
+      },
+      {
+        "date": "2026-06-24",
+        "name": "Starters 244 (Rated)",
+        "rank": 1355,
+        "rating": 1452
+      },
+      {
+        "date": "2026-07-08",
+        "name": "Starters 246 (Rated)",
+        "rank": 2453,
+        "rating": 1431
+      },
+      {
+        "date": "2026-09-23",
+        "name": "Starters 257 (Rated)",
+        "rank": 2922,
+        "rating": 1399
+      }
+    ],
+    "rating": 1399,
+    "peak": 1638,
+    "solved": 218,
+    "stats": {
+      "Global rank": 45009,
+      "Country rank": 42873,
+      "Stars": 1
+    },
+    "updated": "2026-12-14T04:53:59.735Z"
+  },
+  "codeforces": {
+    "rating": 1048,
+    "peak": 1207,
+    "solved": 44,
+    "history": [
+      {
+        "date": "2025-04-24",
+        "name": "Codeforces Round 1020 (Div. 3)",
+        "rank": 3216,
+        "rating": 502
+      },
+      {
+        "date": "2025-04-26",
+        "name": "Codeforces Round 1021 (Div. 2)",
+        "rank": 2487,
+        "rating": 831
+      },
+      {
+        "date": "2025-05-01",
+        "name": "Codeforces Round 1022 (Div. 2)",
+        "rank": 4927,
+        "rating": 1047
+      },
+      {
+        "date": "2025-05-05",
+        "name": "Codeforces Round 1023 (Div. 2)",
+        "rank": 6344,
+        "rating": 1142
+      },
+      {
+        "date": "2025-05-11",
+        "name": "Codeforces Round 1024 (Div. 2)",
+        "rank": 7264,
+        "rating": 1177
+      },
+      {
+        "date": "2025-05-17",
+        "name": "Codeforces Round 1025 (Div. 2)",
+        "rank": 7530,
+        "rating": 1207
+      },
+      {
+        "date": "2025-05-24",
+        "name": "Codeforces Round 1026 (Div. 2)",
+        "rank": 10949,
+        "rating": 1162
+      },
+      {
+        "date": "2025-06-08",
+        "name": "Codeforces Round 1029 (Div. 3)",
+        "rank": 18105,
+        "rating": 1063
+      },
+      {
+        "date": "2025-10-03",
+        "name": "Squarepoint Challenge (Codeforces Round 1055, Div. 1 + Div. 2)",
+        "rank": 11874,
+        "rating": 993
+      },
+      {
+        "date": "2025-10-06",
+        "name": "Educational Codeforces Round 183 (Rated for Div. 2)",
+        "rank": 3441,
+        "rating": 1149
+      },
+      {
+        "date": "2025-10-10",
+        "name": "Codeforces Round 1057 (Div. 2)",
+        "rank": 12665,
+        "rating": 1092
+      },
+      {
+        "date": "2025-10-28",
+        "name": "Codeforces Round 1062 (Div. 4)",
+        "rank": 10946,
+        "rating": 1079
+      },
+      {
+        "date": "2025-12-23",
+        "name": "Codeforces Round 1071 (Div. 3)",
+        "rank": 17491,
+        "rating": 1019
+      },
+      {
+        "date": "2026-09-21",
+        "name": "Codeforces Round 1122 (Div. 3)",
+        "rank": 6577,
+        "rating": 1069
+      },
+      {
+        "date": "2026-09-25",
+        "name": "Codeforces Round 1123 (Div. 2)",
+        "rank": 8566,
+        "rating": 1048
+      }
+    ],
+    "stats": {
+      "Rank": "newbie",
+      "Best rank": "pupil",
+      "Submissions": 89
+    },
+    "updated": "2026-12-14T04:54:04.575Z"
+  },
+  "geeksforgeeks": {
+    "solved": 528,
+    "score": 1990,
+    "institute": 39,
+    "longest": 107,
+    "current": 0,
+    "daily": 425,
+    "updated": "2026-12-14T04:54:00.723Z"
+  }
+}
