@@ -66,7 +66,7 @@ html{scroll-padding-top:1.5rem}
 .endroll nav {border-top:1px solid #fff4;display:flex;gap:0 2rem;flex-wrap:wrap;padding-top:1.6rem}
 .endroll nav a{display:flex;min-height:44px;align-items:center;}
 .endroll nav a:hover{color:var(--orange)}
-.revealed{animation:spread-up .7s var(--ease) backwards}
+.revealed{animation:spread-up .9s var(--ease) backwards}
 @keyframes spread-up{from{opacity:.2;transform:translateY(36px)}}
 
 /* Project disks. The paper print sits inside an injection-moulded shell. */
@@ -98,9 +98,9 @@ html{scroll-padding-top:1.5rem}
 .feature:hover .disk,.collection a:hover .disk,.collection a:focus-visible .disk,.sleeve:hover .disk{transform:rotate(0) scale(1.08) translateY(-2%)}
 .more-work{display:flex;justify-content:space-between;align-items:center;padding:4vw 6vw;font-size:clamp(1.1rem,3vw,3.2rem);font-weight:700;letter-spacing:-.04em;text-decoration:none;}
 .more-work:hover{background:#fff;}
-@supports (animation-timeline:view()) {
-  .case-lead .disk,.track-entry .disk {
-    animation:unpack linear both;animation-timeline:view();animation-range:entry 0% cover 50%;
+@media screen and (prefers-reduced-motion:no-preference) {
+  .case-lead .disk,.track-entry.revealed .disk {
+    animation:unpack 1.05s var(--ease) backwards;
   }
   @keyframes unpack {from{translate:0 20%;rotate:14deg;scale:.8}to{translate:0;rotate:0deg;scale:1}}
 }

@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Footer, Header } from './components/SiteLayout'
+import useScrollPacing from './hooks/useScrollPacing'
+import useScrollReveals from './hooks/useScrollReveals'
 import { getRoute } from './routes'
 
 export default function App({ pathname = '/' }) {
@@ -24,24 +26,15 @@ export default function App({ pathname = '/' }) {
 
   const motionAllowed = !paused && !reduced
   const home = route.path === '/'
-  useEffect(() => {
-    if (!motionAllowed || !window.IntersectionObserver) return
-    const observer = new IntersectionObserver(entries => {
-      for (const { target, isIntersecting } of entries) {
-        if (!isIntersecting) continue
-        target.classList.add('revealed')
-        observer.unobserve(target)
-      }
-    }, { threshold: .05 })
-    document.querySelectorAll('.track-entry, .profile-list article, .resume-record > div')
-      .forEach(entry => observer.observe(entry))
-    return () => observer.disconnect()
-  }, [motionAllowed])
+  useScrollPacing(motionAllowed)
+  const main = useScrollReveals(motionAllowed, {
+    selector: '.track-entry, .profile-list article, .resume-record > div, .contest-profiles, .activity-panel, .postcard, .contact-compose',
+  })
 
   return <div id="top" data-page={route.path.split('/')[1]} className={home ? 'studio' : 'paper'} data-motion={motionAllowed ? 'on' : 'off'}>
     <a className="skip-link" href="#main">Skip to content</a>
     <Header reduced={reduced} motionAllowed={motionAllowed} toggleMotion={toggleMotion}/>
-    <main id="main" tabIndex={-1}>
+    <main id="main" tabIndex={-1} ref={main}>
       <Page motionAllowed={motionAllowed} reduced={reduced} toggleMotion={toggleMotion} />
     </main>
     <Footer path={route.path} />

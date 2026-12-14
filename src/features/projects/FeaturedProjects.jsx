@@ -1,10 +1,10 @@
 import Icon from '../../components/Icon'
 import { casePath, projects } from '../../data/projects'
 import Disk from './Disk'
-import useProjectReveals from './useProjectReveals'
+import useScrollReveals from '../../hooks/useScrollReveals'
 
 export default function FeaturedProjects({motionAllowed}){
-  const section = useProjectReveals(motionAllowed)
+  const section = useScrollReveals(motionAllowed)
   return <section id="featured" className="featured" ref={section}>
     <div className="spread feature-head" data-reveal="heading"><p className="label">Siddharth Mishra / Selected projects</p>
       <h2 className="giant">Selected work<span>.</span></h2>

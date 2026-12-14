@@ -2,7 +2,7 @@ import { useState } from 'react'
 import Icon from '../../components/Icon'
 import { casePath, projects } from '../../data/projects'
 import Disk from './Disk'
-import useProjectReveals from './useProjectReveals'
+import useScrollReveals from '../../hooks/useScrollReveals'
 
 const groups = ['All', ...new Set(projects.map(project => project.group))]
 
@@ -55,7 +55,7 @@ function DiskRack({items}) {
 export default function ProjectArchive({motionAllowed}) {
   const [filter,setFilter]=useState('All')
   const [compact,compactView]=useState(false)
-  const collection = useProjectReveals(motionAllowed, filter)
+  const collection = useScrollReveals(motionAllowed, { revision: filter })
   const matches = projects.filter(project => filter === 'All' || filter === project.group)
   return <article className="archive spread">
     <header className="opening">

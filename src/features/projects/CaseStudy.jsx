@@ -5,10 +5,10 @@ import { casePath, projects } from '../../data/projects'
 import { site } from '../../data/site'
 import Disk from './Disk'
 import TitleWords from './TitleWords'
-import useProjectReveals from './useProjectReveals'
+import useScrollReveals from '../../hooks/useScrollReveals'
 
 export default function CaseStudy({project,motionAllowed}) {
-  const article = useProjectReveals(motionAllowed)
+  const article = useScrollReveals(motionAllowed)
   const i=projects.indexOf(project)
   const next=projects[(i+1)%projects.length]
   const [step,select]=useState(0)

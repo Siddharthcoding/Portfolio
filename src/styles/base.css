@@ -20,7 +20,7 @@
 }
 
 *, *::before, *::after { box-sizing: border-box; }
-html { scroll-behavior: smooth; scroll-padding-top: 5.75rem; }
+html { scroll-behavior: smooth; scroll-padding-top: 5.75rem; overscroll-behavior-y: none; }
 body, figure, h1, h2, h3, p, ul, ol, dl, dd { margin: 0; }
 body { min-width: 0; }
 a { color: inherit; text-underline-offset: .24em; }

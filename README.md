@@ -19,7 +19,7 @@ The prerender script generates the home index, six channel pages, eight project 
 
 ## Project motion
 
-The featured projects, archive and case studies use the `useProjectReveals` hook in `src/features/projects/` and the animations in `src/styles/project-motion.css`. Each project card rises into view once per page visit. Cards already visible on load stay in place. Keyboard focus finishes a card’s entrance immediately. Project text remains readable without JavaScript.
+The pages share scroll timing in `src/hooks/`. A section must stay in view for 90 ms before its reveal starts. Each project card rises into view once per page visit. Cards already visible on load stay in place. Keyboard focus finishes a card’s entrance immediately. Project text remains readable without JavaScript.
 
 To check this behavior after an edit, scroll down the archive and back up. Each disk should settle once. Switch between gallery and list, select a filter and Tab through the results. The previous description should stay visible. Open a case study and change steps under “How it works”. The progress line should follow the selected step. Repeat with motion paused or the operating system’s reduced motion preference enabled.
 
