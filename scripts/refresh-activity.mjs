@@ -15,4 +15,11 @@ for (const key of Object.keys(profiles)) {
   snapshot[key] = data
   console.log(key, fresh[key] ? 'updated' : 'retained', data.solved, 'solved', data.history?.length || 0, 'ranked contests')
 }
-if (Object.keys(fresh).length) await writeFile(file, JSON.stringify(snapshot, null, 2) + '\n')
+if (Object.keys(profiles).some(id => fresh[id])) await writeFile(file, JSON.stringify(snapshot, null, 2) + '\n')
+if (fresh.github) {
+  const calendar = new URL('../src/data/github-activity.json', import.meta.url)
+  await writeFile(calendar, JSON.stringify(fresh.github.days) + '\n')
+  console.log('github updated through', fresh.github.days.at(-1)[0])
+} else {
+  console.log('github retained')
+}

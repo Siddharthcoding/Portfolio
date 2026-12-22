@@ -53,7 +53,6 @@
   font: 500 clamp(.74rem,1vw,.9rem)/1.5 var(--mono);
 }
 .contest-panel footer a { font: 650 .95rem var(--font); }
-.contest-panel > p { color: var(--faint); margin-bottom: 1.5rem; }
 .contest-stats {
   margin: 1.65rem 0;
   display: grid;

@@ -27,7 +27,7 @@ To check this behavior after an edit, scroll down the archive and back up. Each 
 
 The Activity page opens with public records from LeetCode, CodeChef, Codeforces and GeeksforGeeks. Hover, touch or use the arrow keys to inspect a rated contest. Home and End select the first and last contest. The horizontal axis advances one ranked contest at a time. Codeforces dates reflect the rating update. GeeksforGeeks shows practice data because the public profile does not include a rating series.
 
-The React page starts with the dated records in `src/data/coding-activity.json` and checks `/api/activity` on load and hourly while open. Vite development and preview serve the same Node handler as the Vercel function in `api/activity.js`. The handler caches results for an hour and only queries the four fixed profiles in `src/data/profiles.js`. It needs outbound HTTPS and no API keys.
+The React page starts with the dated records in `src/data/coding-activity.json` and `src/data/github-activity.json` and checks `/api/activity` on load and hourly while open. Vite development and preview serve the same Node handler as the Vercel function in `api/activity.js`. The handler caches results in memory for an hour. A manual refresh requests all four coding profiles and the public GitHub calendar again. It needs outbound HTTPS and no API keys.
 
 For a static-only deployment, use `npm run refresh:activity` before `npm run build` to update the embedded snapshots. The static files work on their own. For automatic refresh after deployment, serve the Node endpoint at the same origin. A failed provider keeps its last saved record. Check the timestamp under each chart and the refresh command output if an upstream page changes.
 

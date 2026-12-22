@@ -1,5 +1,6 @@
 import { setTimeout as wait } from 'node:timers/promises'
 import { profiles } from '../src/data/profiles.js'
+import { site } from '../src/data/site.js'
 
 async function request(url, options = {}) {
   const response = await fetch(url, { ...options, signal: AbortSignal.timeout(7500) })
@@ -92,14 +93,38 @@ async function geeksforgeeks({ url, handle }) {
   }
 }
 
-const loaders = { leetcode, codechef, codeforces, geeksforgeeks }
+async function github() {
+  const handle = new URL(site.github).pathname.slice(1)
+  const html = await (await request(`https://github.com/users/${handle}/contributions`, {
+    headers: { 'Accept-Language': 'en' },
+  })).text()
+  // GitHub renders the grid by weekday. Match each count to its cell before sorting.
+  const counts = new Map()
+  for (const [, id, count] of html.matchAll(/<tool-tip\b[^>]*\bfor="([^"]+)"[^>]*>\s*(No|[\d,]+) contributions? on /gi)) {
+    counts.set(id, count.toLowerCase() === 'no' ? 0 : number(count.replaceAll(',', '')))
+  }
+  const days = []
+  for (const [cell] of html.matchAll(/<td\b[^>]*\bdata-date="[^"]+"[^>]*>/g)) {
+    const date = cell.match(/data-date="(\d{4}-\d{2}-\d{2})"/)?.[1]
+    const level = number(cell.match(/data-level="([0-4])"/)?.[1])
+    const id = cell.match(/\bid="([^"]+)"/)?.[1]
+    days.push([date, level, number(counts.get(id))])
+  }
+  days.sort(([a], [b]) => a.localeCompare(b))
+  if (days.length < 365 || days.some(([date], i) => i && Date.parse(date) - Date.parse(days[i-1][0]) !== 86400000)) {
+    throw new Error('Incomplete GitHub calendar')
+  }
+  return { days }
+}
+
+const loaders = { leetcode, codechef, codeforces, geeksforgeeks, github }
 
 export async function refreshProfiles() {
   const results = {}
   await Promise.all(Object.entries(loaders).map(async ([id, load]) => {
     try {
       const record = await load(profiles[id])
-      if (id !== 'geeksforgeeks') {
+      if (id !== 'geeksforgeeks' && id !== 'github') {
         if (!record.history.length) throw new Error('Missing rating history')
         record.history.sort((a,b) => a.date.localeCompare(b.date))
         record.peak = Math.max(record.peak || 0, record.rating, ...record.history.map(row => row.rating))

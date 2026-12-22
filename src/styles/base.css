@@ -75,10 +75,62 @@ textarea { resize: vertical; }
 .activity-data { padding: clamp(.9rem, 2.6vw, 2rem); min-height: 15rem; }
 .activity-heading, .activity-meta { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .45rem 1.5rem; }
 .activity-heading .meta { margin-bottom: .5rem; }
-.chart-scroll { overflow-x: auto; margin-block: .6rem; }
-.heatmap { display: block; width: 100%; min-width: 42rem; }
-.heatmap text { fill: var(--muted); font: 9px var(--mono); }
-.heat-0 { fill: #22252a; }.heat-1 { fill: #70301b; }.heat-2 { fill: #a23e18; }.heat-3 { fill: #dc5323; }.heat-4 { fill: #ff692f; }
+.year-scroller { margin-block: 1.35rem; position: relative; }
+.year-scroller:has(.heat-slider:not([hidden])) { margin-bottom: 2rem; }
+.chart-scroll {
+  container-type: inline-size;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+.chart-scroll::-webkit-scrollbar { display: none; }
+.heatmap {
+  display: grid;
+  min-width: calc(var(--weeks) * 1rem + 1rem);
+  padding-inline: .5rem;
+  grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+}
+.heat-week span {
+  display: flex;
+  justify-content: center;
+  height: 1.5em;
+  color: var(--muted);
+  font: 500 clamp(.75rem, 1.35cqi, 1rem)/1.2 var(--mono);
+}
+.heat-week svg { display: block; width: 100%; height: auto; }
+.heat-week rect { cursor: pointer; }
+.heat-slider {
+  position: absolute;
+  inset: 100% 0 auto;
+  appearance: none;
+  border: 0;
+  margin: 0;
+  padding: 0;
+  min-height: 0;
+  height: 1.75rem;
+  background: linear-gradient(#ffffff19 0 0) center / 100% 4px no-repeat;
+  cursor: grab;
+  touch-action: pan-y;
+  opacity: 0;
+  transition: opacity .25s ease;
+}
+.heat-slider:is(.is-visible, :active, :focus-visible) { opacity: 1; transition-duration: .1s; }
+.heat-slider:active { cursor: grabbing; }
+.heat-slider::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--thumb-width);
+  height: 6px;
+  border-radius: 3px;
+  background: #abaeaa;
+}
+.heat-slider::-moz-range-thumb {
+  width: var(--thumb-width);
+  height: 6px;
+  border: 0;
+  border-radius: 3px;
+  background: #abaeaa;
+}
+.heat-0 { fill: #303333; }.heat-1 { fill: #70301b; }.heat-2 { fill: #a23e18; }.heat-3 { fill: #dc5323; }.heat-4 { fill: #ff692f; }
 .heat-selected { stroke: var(--paper); stroke-width: 1; }
 .heat-legend { display: inline-flex; align-items: center; gap: .35rem; font-size: .84rem; }
 .activity-meta { color: var(--muted); font-size: .94rem; margin-block: .5rem 1rem; }

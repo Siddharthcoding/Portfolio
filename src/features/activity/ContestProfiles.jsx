@@ -1,6 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useState } from 'react'
 import Icon from '../../components/Icon'
-import snapshot from '../../data/coding-activity.json'
 import { profiles } from '../../data/profiles'
 import './contest-profiles.css'
 
@@ -9,36 +8,6 @@ const date = (value, time = false) => new Date(value).toLocaleString('en-GB', {
   day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC',
   ...(time ? { hour: '2-digit', minute: '2-digit' } : {}),
 })
-
-function useProfiles() {
-  const [records, setRecords] = useState(snapshot)
-  const [fresh, setFresh] = useState(null)
-  useEffect(() => {
-    const controller = new AbortController()
-    async function refresh() {
-      try {
-        const response = await fetch('/api/activity', { signal: controller.signal })
-        if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) throw new Error()
-        const data = await response.json()
-        const valid = Object.keys(profiles).filter(id =>
-          Number.isFinite(data[id]?.solved) && Date.parse(data[id].updated) >= Date.parse(snapshot[id].updated)
-          && (id === 'geeksforgeeks' ? Number.isFinite(data[id].score) : data[id].history?.length))
-        setRecords(previous => {
-          const next = { ...previous }
-          for (const id of valid) if (data[id].updated > previous[id].updated) next[id] = data[id]
-          return next
-        })
-        setFresh(valid)
-      } catch {
-        if (!controller.signal.aborted) setFresh([])
-      }
-    }
-    refresh()
-    const timer = setInterval(refresh, 3600000)
-    return () => { clearInterval(timer); controller.abort() }
-  }, [])
-  return { records, fresh }
-}
 
 function Stats({ items }) {
   return <dl className="contest-stats">
@@ -124,7 +93,6 @@ function ContestPanel({ id, record, fresh }) {
       <Stats items={{'Coding score':score, Solved:solved, 'Institute rank':'#'+number(institute)}}/>
       <h3>Problem of the Day</h3>
       <Stats items={{'Correct submissions':daily,'Longest streak':longest+' days','Current streak':current+' days'}}/>
-      <p>GeeksforGeeks shares practice statistics here. Its public profile doesn’t provide a contest rating history.</p>
     </>}
     <footer>
       <span>{fresh?.includes(id)?'Updated':'Saved snapshot'} · <time dateTime={record.updated}>{date(record.updated,true)} UTC</time></span>
@@ -133,8 +101,7 @@ function ContestPanel({ id, record, fresh }) {
   </section>
 }
 
-export default function ContestProfiles() {
-  const { records, fresh } = useProfiles()
+export default function ContestProfiles({ records, fresh }) {
   const [id, setId] = useState('leetcode')
   return <div className="contest-profiles">
     <div className="profile-switch" role="group" aria-label="Coding platforms">

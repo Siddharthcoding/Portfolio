@@ -1,7 +1,7 @@
 {
   "leetcode": {
     "rating": 1840,
-    "solved": 860,
+    "solved": 867,
     "history": [
       {
         "date": "2024-06-22",
@@ -287,14 +287,14 @@
       }
     ],
     "stats": {
-      "Easy": 245,
-      "Medium": 481,
+      "Easy": 248,
+      "Medium": 485,
       "Hard": 134,
-      "Global rank": 60576,
-      "Top percentile": "6.91%"
+      "Global rank": 60681,
+      "Top percentile": "6.92%"
     },
     "peak": 1966,
-    "updated": "2026-12-14T04:53:59.707Z"
+    "updated": "2026-12-22T16:10:17.219Z"
   },
   "codechef": {
     "history": [
@@ -459,11 +459,11 @@
     "peak": 1638,
     "solved": 218,
     "stats": {
-      "Global rank": 45009,
-      "Country rank": 42873,
+      "Global rank": 45034,
+      "Country rank": 42908,
       "Stars": 1
     },
-    "updated": "2026-12-14T04:53:59.735Z"
+    "updated": "2026-12-22T16:10:17.081Z"
   },
   "codeforces": {
     "rating": 1048,
@@ -566,7 +566,7 @@
       "Best rank": "pupil",
       "Submissions": 89
     },
-    "updated": "2026-12-14T04:54:04.575Z"
+    "updated": "2026-12-22T16:10:21.932Z"
   },
   "geeksforgeeks": {
     "solved": 528,
@@ -575,6 +575,6 @@
     "longest": 107,
     "current": 0,
     "daily": 425,
-    "updated": "2026-12-14T04:54:00.723Z"
+    "updated": "2026-12-22T16:10:18.751Z"
   }
 }
