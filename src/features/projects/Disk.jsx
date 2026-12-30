@@ -4,6 +4,7 @@ function Emblem({number}) {
   const series = (n,render)=>Array.from({length:n},(_,i)=>render(i))
   return <svg viewBox="0 0 100 100" className="emblem" aria-hidden="true" fill="currentColor">
     {[
+      <path key="applicord" d="M4 19h92L50 55ZM4 30l46 36 46-36v51H4Z"/>,
       series(9,i=><rect key={i} x={5+i*10} y={46-i*5} width="7" height="49" />),
       series(4,i=><path key={i} transform={'translate(0 '+i*17+')'} d="M2 25 50 3 98 25 50 45Z" stroke="var(--tint)" strokeWidth="4"/>),
       series(5,i=><circle key={i} cx="50" cy="50" r={46-i*9} fill="none" stroke="currentColor" strokeWidth="5" strokeDasharray={(220-i*44)+' 90'} transform={'rotate('+i*100+' 50 50)'}/>),

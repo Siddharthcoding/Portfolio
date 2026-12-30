@@ -125,10 +125,8 @@ html{scroll-padding-top:1.5rem}
 .page-menu .menu-motion{width:auto;display:flex;gap:.5rem;align-items:center;margin:1rem 0 0;}
 @media(min-width:851px) and (min-height:680px) and (prefers-reduced-motion:no-preference) {
   [data-motion=on] .stacked:not(:has(:focus-visible)) .feature{
-    position:sticky;top:0;min-height:90svh;box-shadow:0 -20px 55px #17171321;
+    position:sticky;top:calc(var(--order) * 3svh);min-height:90svh;box-shadow:0 -20px 55px #17171321;
   }
-  [data-motion=on] .stacked .feature:nth-child(2){top:4svh;}
-  [data-motion=on] .stacked .feature:nth-child(3){top:8svh;}
 }
 .shutter::before,.shutter i{transition:translate .45s var(--ease)}
 a:is(:hover,:focus-visible) .shutter::before{translate:-26% 0}

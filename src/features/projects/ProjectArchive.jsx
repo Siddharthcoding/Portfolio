@@ -62,7 +62,7 @@ export default function ProjectArchive({motionAllowed}) {
       <div>
         <p className="label">02 / Project archive</p>
         <h1 className="giant">Projects<span>.</span></h1>
-        <p className="lede">Eight builds in AI and full-stack engineering. Slide across the disks to pick a case study.</p>
+        <p className="lede">Explore {projects.length} projects in AI and full-stack engineering. Slide across the disks to pick a case study.</p>
       </div>
       <DiskRack items={matches} key={filter}/>
     </header>

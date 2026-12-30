@@ -1,3 +1,4 @@
+import applicordImage from '../assets/projects/applicord.webp'
 import roadmapImage from '../assets/projects/cpRoadmap.webp'
 import classifierImage from '../assets/projects/fakeNewsClassify.webp'
 import travelImage from '../assets/projects/travelJourney.webp'
@@ -10,6 +11,30 @@ const launch = 'https://www.linkedin.com/posts/siddharth-kumar-mishra_kiit-place
 const voice = 'https://www.linkedin.com/posts/siddharth-kumar-mishra_python-virtualassistant-speechrecognition-activity-7340387347865210880-5tf2'
 
 export const projects = [
+  {
+    slug: 'applicord',
+    name: 'Applicord',
+    group: 'Product',
+    accent: '#36d9e6',
+    question: 'Which application did that recruiter just reply to?',
+    category: 'Full-stack engineering',
+    summary: 'A job application tracker that brings Gmail updates, interview dates and follow-up reminders together on a Kanban board.',
+    problem: 'Suppose you apply for two roles at the same company. A recruiter invites you to interview for one of them. If your spreadsheet only lists the company name, it’s easy to update the wrong row and lose track of the role that still needs a follow-up.',
+    choice: 'I gave each application its own timeline. A recruiter’s email can suggest a status change, and the applicant can review the suggestion before moving the card. Each change records where it came from, so a correction leaves the earlier history intact.',
+    title: 'Keeping up with a changing inbox.',
+    description: 'I connected Gmail through OAuth 2.0 with read-only access. After the first import, Applicord fetches only new messages. That change cut sync time by 80%.',
+    detail: 'When an interview invitation arrives, the applicant can check the role, confirm the new stage and set a reminder. Background workers use Redis to schedule follow-ups for applications that are still waiting on a reply.',
+    steps: [
+      ['Track', 'Add a company and role to the board. Keep the job posting, recruiter details and submitted documents with that application.'],
+      ['Review', 'Check a suggested interview or rejection against the email, then confirm or correct the application status.'],
+      ['Follow up', 'Choose a reminder date and check the timeline for the last conversation before writing back.'],
+    ],
+    tech: ['TypeScript', 'React', 'Node.js', 'Express', 'PostgreSQL', 'Prisma', 'Redis', 'BullMQ', 'Gmail API'],
+    image: [applicordImage, 1534, 560, 'Applicord preview showing an interview invitation, the application timeline and a follow-up reminder'],
+    repo: github('Applicord'),
+    live: 'https://applicord.vercel.app/',
+    source: site.resume,
+  },
   {
     slug: 'kampus-ace',
     name: 'Kampus Ace',
@@ -104,7 +129,6 @@ export const projects = [
     image: [classifierImage, 1200, 544, 'News classifier dataset and training dashboard'],
     repo: github('fake-news-classifier'),
     live: 'https://fake-news-classifier-ml.streamlit.app/',
-    source: site.resume,
   },
   {
     slug: 'pythowo',

@@ -12,7 +12,7 @@ import ProjectArchive from './features/projects/ProjectArchive'
 const homeRoute = {
   path: '/',
   title: `${site.name} · AI & ML Engineer and Full Stack Developer`,
-  description: 'Siddharth Kumar Mishra builds applied AI and full-stack products. Explore eight case studies covering product decisions, implementation and results.',
+  description: `Siddharth Kumar Mishra builds applied AI and full-stack products. Explore ${projects.length} case studies covering product decisions, implementation and results.`,
   content: Instrument,
 }
 
@@ -25,7 +25,7 @@ const missingRoute = {
 
 export const routes = [
   homeRoute,
-  { path: '/projects/', title: 'Project archive · '+site.name, description: 'Eight case studies in AI, machine learning and product engineering.', content: ProjectArchive },
+  { path: '/projects/', title: 'Project archive · '+site.name, description: `Explore ${projects.length} case studies in AI, machine learning and product engineering.`, content: ProjectArchive },
   { path: '/skills/', title: 'Skills · '+site.name, description: 'Explore my engineering toolkit and the software built with it.', content: Skills },
   { path: '/about/', title: 'About · '+site.name, description: 'From computer science at KIIT to backend engineering at Fretbox, education, work and credentials.', content: About },
   { path: '/activity/', title: 'Coding activity · '+site.name, description: 'Explore contest rating graphs, problem-solving statistics and GitHub contributions.', content: Activity },

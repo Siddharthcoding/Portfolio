@@ -1,12 +1,12 @@
 # SM–08 · Siddharth Mishra
 
-A React and Vite portfolio with a playable index and fifteen permanent pages. The [design references](docs/REFERENCES.md) record the research and page plan.
+A React and Vite portfolio with a playable index and sixteen permanent pages. The [design references](docs/REFERENCES.md) record the research and page plan.
 
 ## Run and verify
 
 Install with `npm ci`, then run `npm run dev`. Run `npm run build` and `npm run preview` for the optimized site.
 
-The prerender script generates the home index, six channel pages, eight project pages, a 404 page, social image, metadata, font licenses, robots file and sitemap. Publish `dist/` to a static host that serves directory indexes. Use `404.html` for unknown pages. Check `site.url` before changing domains.
+The prerender script generates the home index, six channel pages, nine project pages, a 404 page, social image, metadata, font licenses, robots file and sitemap. Publish `dist/` to a static host that serves directory indexes. Use `404.html` for unknown pages. Check `site.url` before changing domains.
 
 ## Explore
 

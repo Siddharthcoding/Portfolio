@@ -55,9 +55,9 @@ export default function CaseStudy({project,motionAllowed}) {
               <div key={label}><dt>{label}</dt><dd>{value}</dd></div>
             )}
           </dl>
-          <a className="label" href={project.source}>
+          {project.source && <a className="label" href={project.source}>
             {project.source===site.resume?'View resume':'View launch post'} <Icon name="external" size={16}/>
-          </a>
+          </a>}
         </div>}
       </section>
       <a className="next-record" data-reveal="copy" href={casePath(next)}><small className="label">Next project</small>{next.name}<Icon name="right" size={44}/></a>

@@ -25,7 +25,7 @@ export default function About() {
       <div>
         <h2>Experience &amp; recognition</h2>
         <ul className="record-list">
-          <li><strong>Backend developer · Fretbox</strong><a href={site.resume}>Nov 2025–May 2026 · resume</a></li>
+          <li><strong>Backend engineering intern · Fretbox</strong><a href={site.resume}>Nov 2025–May 2026 · Resume</a></li>
           <li><strong>Amazon ML Summer School 2026</strong><a href={site.resume}>Selection · resume</a></li>
           <li><strong>Chronos v1.0 finalist</strong><a href={site.resume}>AISOC Hackathon · resume</a></li>
           <li><strong>1,000+ problems solved</strong><a href={site.resume}>Competitive programming · resume</a></li>

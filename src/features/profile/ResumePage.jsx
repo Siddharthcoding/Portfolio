@@ -6,12 +6,15 @@ import { site } from '../../data/site'
 const resumeDate = new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' }).format(new Date(site.resumeDate))
 
 const sections = [
-  ['education', 'Education', <p>B.Tech. in Computer Science · KIIT · 2023–2027</p>],
-  ['experience', 'Experience', <p>Backend developer at Fretbox (BinaryDots Technologies) · Nov 2025–May 2026</p>],
+  ['education', 'Education', <p>B.Tech. in Computer Science and Engineering at KIIT, Bhubaneswar · CGPA 9.58/10 · Expected June 2027</p>],
+  ['experience', 'Experience', <div>
+    <p><strong>Software Engineering Intern, Backend</strong> · Fretbox (BinaryDots Technologies) · Nov 2025–May 2026</p>
+    <p>Built and tested 30+ REST endpoints for event registration and live check-ins. Caching attendee points and photo galleries in Redis cut response times by 45%.</p>
+  </div>],
   ['work', 'Selected work', <ul>
-      <li><strong>Applicord</strong><span>Job application tracking and Gmail-powered status updates.</span></li>
+      <li><a href="/work/applicord/">Applicord · Job Application Tracker</a></li>
       <li><a href="/work/cp-roadmap/">Adaptive Competitive Programming Coach</a></li>
-      <li><a href="/work/news-classifier/">Fake News Classification System</a></li>
+      <li><a href="/work/insurance-project/">BimaGyan · Insurance Policy Assistant</a></li>
     </ul>],
   ['recognition', 'Recognition', <ul><li>Selected for Amazon ML Summer School 2026</li><li>Chronos v1.0 finalist at the AISOC Hackathon</li><li>1,000+ competitive programming problems solved</li></ul>],
   ['credentials', 'Selected credentials', <ul>{credentials.map(([title, source]) => <li key={title}>{title} · {source}</li>)}</ul>],
@@ -37,7 +40,7 @@ export default function ResumePage() {
       <div>
         <p className="label">06 / Resume</p>
         <h1>Siddharth<br/>Kumar Mishra<span>.</span></h1>
-        <p className="internal-deck">Applied AI · Machine learning · Full-stack engineering</p>
+        <p className="internal-deck">Backend engineering · Algorithms · Software design</p>
         <p className="meta">Source PDF updated <time dateTime={site.resumeDate}>{resumeDate}</time></p>
         <div className="hero-actions">
           <a className="button button-primary" href={site.download}>Download PDF <Icon name="download" size={16} /></a>
