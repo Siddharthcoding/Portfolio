@@ -4,6 +4,7 @@ import days from '../../data/github-activity.json'
 import { profiles } from '../../data/profiles'
 
 const sources = [...Object.keys(profiles), 'github']
+const apiOrigin = (import.meta.env.VITE_ACTIVITY_API_ORIGIN || '').replace(/\/+$/, '')
 
 function isCurrent(id, record, previous) {
   if (!record || !Number.isFinite(Date.parse(record.updated))) return false
@@ -32,20 +33,28 @@ export default function useActivity() {
     const controller = new AbortController()
     pending.current = { controller, manual }
     if (manual) setActivity(previous => ({ ...previous, busy: true, message: '' }))
-    let data = {}
+    let data
+    let failure
+    const timeout = setTimeout(() => controller.abort('timeout'), 90000)
     try {
-      const response = await fetch('/api/activity', {
+      const response = await fetch(`${apiOrigin}/api/activity`, {
         method: manual ? 'POST' : 'GET', cache: 'no-store', signal: controller.signal,
       })
-      if (response.ok && response.headers.get('content-type')?.includes('application/json')) {
+      if (!response.ok || !response.headers.get('content-type')?.includes('application/json')) {
+        failure = 'Activity API unavailable.'
+      } else {
         data = await response.json()
+        if (!Array.isArray(data?.refreshed)) failure = 'Invalid activity response.'
       }
     } catch {
-      // Static hosts and network outages leave the last successful records intact.
+      failure = controller.signal.reason === 'timeout' ? 'Refresh timed out. Try again.' : 'Activity API unreachable.'
+    } finally {
+      clearTimeout(timeout)
     }
-    if (controller.signal.aborted) return
+    if (pending.current?.controller !== controller) return
     pending.current = null
     setActivity(previous => {
+      if (failure) return { ...previous, busy: false, message: manual ? failure : previous.message }
       const records = { ...previous.records }
       const fresh = []
       for (const id of sources) {

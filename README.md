@@ -29,7 +29,17 @@ The Activity page opens with public records from LeetCode, CodeChef, Codeforces 
 
 The React page starts with the dated records in `src/data/coding-activity.json` and `src/data/github-activity.json` and checks `/api/activity` on load and hourly while open. Vite development and preview serve the same Node handler as the Vercel function in `api/activity.js`. The handler caches results in memory for an hour. A manual refresh requests all four coding profiles and the public GitHub calendar again. It needs outbound HTTPS and no API keys.
 
-For a static-only deployment, use `npm run refresh:activity` before `npm run build` to update the embedded snapshots. The static files work on their own. For automatic refresh after deployment, serve the Node endpoint at the same origin. A failed provider keeps its last saved record. Check the timestamp under each chart and the refresh command output if an upstream page changes.
+For a snapshot-only deployment, use `npm run refresh:activity` before `npm run build`. A failed provider keeps its last saved record. Check the timestamp under each chart and the refresh command output if an upstream page changes.
+
+### Live updates on Render
+
+The static site only serves `dist/`. For live refreshes, keep the existing static site and run the activity endpoint as a separate Node web service.
+
+1. Create the API service from `render.yaml` in this repository. It runs `npm run start:activity`. Verify that `/health` returns `OK`.
+2. On the **static site**, set `VITE_ACTIVITY_API_ORIGIN` to the API service's HTTPS origin without `/api/activity`. Rebuild the static site so Vite includes the new origin.
+3. Confirm that GET and POST requests to `/api/activity` on the API service return JSON with a `refreshed` array. The API accepts browser requests from `site.url` by default. Set `PORTFOLIO_ORIGIN` on the API service if the frontend origin differs.
+
+For a local split setup, run the API with `PORTFOLIO_ORIGIN=http://127.0.0.1:5173` and start Vite with `VITE_ACTIVITY_API_ORIGIN=http://127.0.0.1:3001`. Leave both variables unset for the normal same-origin Vite or Vercel setup.
 
 ## Maintenance
 

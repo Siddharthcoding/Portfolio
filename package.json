@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
+    "start:activity": "node server/start-activity.js",
     "refresh:activity": "node scripts/refresh-activity.mjs",
     "build": "vite build && node scripts/prerender.mjs",
     "preview": "vite preview"

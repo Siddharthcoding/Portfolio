@@ -117,7 +117,7 @@ function GithubPanel({ data }) {
       </span>
     </div>
     <ul className="recent-activity" aria-label="Recent contribution dates">{recent.map(([day, , amount]) => <li key={day}><time dateTime={day}>{dateLabel(day)}</time><span>{amount} public {amount === 1 ? 'contribution' : 'contributions'}</span></li>)}</ul>
-    <p className="tool-note">Contributions through <time dateTime={lastDay}>{dateLabel(lastDay)}</time>. <a href="https://github.com/users/Siddharthcoding/contributions">Source calendar</a></p>
+    <p className="tool-note">Contributions through <time dateTime={lastDay}>{dateLabel(lastDay)}</time>.</p>
   </>
 }
 

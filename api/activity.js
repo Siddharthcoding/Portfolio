@@ -16,7 +16,8 @@ export default async function activity(req, res) {
     pending ??= refreshProfiles().then(fresh => {
       latest = { ...latest, ...fresh }
       refreshed = Object.keys(fresh)
-      expires = Date.now() + 3600000
+      // Retry a failed refresh soon, without discarding the last good records.
+      expires = Date.now() + (refreshed.length ? 3600000 : 30000)
     }).finally(() => { pending = null })
     await pending
   }
